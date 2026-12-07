@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'Bigger';
+  src: url('./assets/fonts/biggerdisplay.otf') format('opentype'); /* o .ttf con format('truetype') / .woff2 con format('woff2') */
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}

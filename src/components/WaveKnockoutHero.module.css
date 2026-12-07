@@ -1,0 +1,106 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #050505;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.hero {
+  position: relative;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #050505;
+}
+
+/* CAPA 1: Fotografía de fondo a pantalla completa */
+.photoLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.photoLayer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  will-change: transform;
+}
+
+/* CAPA 2: Cortina negra con borde superior ondulado
+   Arranca en -42svh para que la ola quede arriba oculta al inicio,
+   y la palabra NORONHA (ubicada a 92svh del tope de la cortina) quede
+   en -42 + 92 = 50svh (EXACTAMENTE el centro vertical del viewport) */
+.waveCurtain {
+  position: absolute;
+  top: -42svh;
+  left: 0;
+  width: 100%;
+  height: 150svh;
+  z-index: 2;
+  will-change: transform;
+}
+
+.knockoutSurface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Dos columnas de texto con ícono ubicadas justo debajo del borde de la ola */
+.infoRow {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20svh 2rem 0;
+  color: #e2e8f0;
+}
+
+.infoCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.iconBox {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.infoCard p {
+  font-size: clamp(0.82rem, 0.98vw, 0.94rem);
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .infoRow {
+    grid-template-columns: 1fr;
+    padding-top: 10svh;
+  }
+}
